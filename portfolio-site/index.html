@@ -216,6 +216,24 @@
     color:var(--text-faint);
   }
 
+  .watch-note{
+    display:flex; align-items:center; gap:10px;
+    margin:-8px 0 20px;
+    padding:10px 14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:10px;
+    font-size:13px; line-height:1.45;
+    color:var(--text-dim);
+  }
+  .watch-note b{
+    font-family:var(--font-mono); font-weight:600;
+    font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--accent); white-space:nowrap;
+  }
+  @media (max-width:640px){ .watch-note{ align-items:flex-start; flex-direction:column; gap:4px; } }
+
   .grid{
     columns:3 280px;
     column-gap:18px;
@@ -426,6 +444,8 @@
       <h2>Work</h2>
       <span class="count" id="visible-count">17 clips</span>
     </div>
+
+    <p class="watch-note" role="note"><b>How to watch:</b><span>Click once on the video to load the player, then click again to start playback.</span></p>
 
     <div class="grid" id="grid"></div>
   </section>
