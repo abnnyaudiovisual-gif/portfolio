@@ -13,7 +13,7 @@
  "clips": [
   {
    "slug": "leaftide-ml14",
-   "client": "H&W Publising",
+   "client": "H&W Publishing",
    "title": "14_BM [LeafTide] ML",
    "desc": "Another mid-roll variant for the same client.",
    "cat": "ads",
@@ -24,14 +24,15 @@
   },
   {
    "slug": "leaftide-ml04-capsules",
-   "client": "H&W Publising",
+   "client": "H&W Publishing",
    "title": "ML 04 [OT] 222_BM LeafTide",
    "desc": "Mid-video ad insert with captions and B-roll, 4:5 format.",
    "cat": "ads",
    "dur": "0:30",
    "ar": "0.800",
    "drive": "1ZEkxt-Xm8JUABFg4gFCRU8fvAibLSHvs",
-   "poster": "posters/leaftide-ml04-capsules.jpg"
+   "poster": "posters/leaftide-ml04-capsules.jpg",
+   "featured": true
   },
   {
    "slug": "criativo-icf1d",
@@ -54,7 +55,8 @@
    "dur": "0:25",
    "ar": "0.563",
    "drive": "1c8fiyxOurv9NGQzuXbx5d-4gZ7x7NtUv",
-   "poster": "posters/la-stat-semana.jpg"
+   "poster": "posters/la-stat-semana.jpg",
+   "featured": true
   },
   {
    "slug": "top5-maillots",
@@ -66,7 +68,8 @@
    "dur": "0:25",
    "ar": "0.563",
    "drive": "1qvgFS_qQs8SQyJeBjpOe-XyUsIeDHODT",
-   "poster": "posters/top5-maillots.jpg"
+   "poster": "posters/top5-maillots.jpg",
+   "featured": true
   },
   {
    "slug": "les-oublies",
