@@ -208,6 +208,10 @@ section{scroll-margin-top:80px}
 .badge{align-self:flex-start;font:800 12px var(--sans);background:var(--yellow);color:var(--ink);border:1.5px solid var(--line);border-radius:100px;padding:5px 12px;transform:rotate(-3deg)}
 .client{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
 .client::before{content:"● "}
+.ig{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--orange);cursor:pointer;text-decoration:none}
+.ig:hover{text-decoration:underline;text-underline-offset:3px}
+.card .ig,.slide .ig{display:block}
+#mtitle .ig{display:inline;margin-left:8px}
 .fcard h3{font:900 clamp(28px,3.4vw,46px)/.95 var(--sans);letter-spacing:-.035em;text-transform:uppercase;margin:0}
 .fcard p{margin:0;color:var(--fg-dim);font-size:15.5px;max-width:44ch}
 .fcard .meta{border-top:1.5px dashed var(--fg-faint);padding-top:12px;margin-top:4px}
@@ -427,6 +431,8 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   function poster(c){return c.poster||("https://drive.google.com/thumbnail?id="+encodeURIComponent(c.drive)+"&sz=w800");}
   function embed(c){return c.youtube?"https://www.youtube.com/embed/"+encodeURIComponent(c.youtube)+"?autoplay=1&rel=0":"https://drive.google.com/file/d/"+encodeURIComponent(c.drive)+"/preview";}
+  function ig(c){return c.ig?'<span class="ig" data-ig="'+esc(c.ig)+'" title="Instagram">@'+esc(c.ig)+'</span>':'';}
+  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("span.ig");if(!t)return;e.stopPropagation();e.preventDefault();window.open("https://www.instagram.com/"+encodeURIComponent(t.getAttribute("data-ig"))+"/","_blank","noopener");},true);
   function meta(c){return [c.client,CATS[c.cat],c.dur].filter(Boolean).map(esc).join(" · ");}
 
   document.querySelectorAll("a.wa").forEach(function(a){a.href=WA;});
@@ -464,7 +470,7 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
   function open(c){
     player.style.setProperty("--ar",c.ar||"1.778");
     player.innerHTML='<iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="'+esc(c.title)+'" src="'+esc(embed(c))+'"></iframe>';
-    $("mtitle").innerHTML=esc(c.title)+(c.client?'<small>'+esc(c.client)+'</small>':'');
+    $("mtitle").innerHTML=esc(c.title)+(c.client?'<small>'+esc(c.client)+(c.ig?'<a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/'+encodeURIComponent(c.ig)+'/">@'+esc(c.ig)+'</a>':'')+'</small>':'');
     modal.showModal();
   }
   function close(){modal.close();}
@@ -490,7 +496,7 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
     list.forEach(function(c){
       var b=document.createElement("button"); b.type="button"; b.className="slide";
       b.innerHTML='<div class="pic"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+(c.dur?'<span class="tag">'+esc(c.dur)+'</span>':'')+PLAY+'</div>'+
-        '<div class="cap">'+esc(c.title)+'<small>'+esc(c.client||CATS[c.cat])+'</small></div>';
+        '<div class="cap">'+esc(c.title)+'<small>'+esc(c.client||CATS[c.cat])+'</small>'+ig(c)+'</div>';
       b.addEventListener("click",function(){ if(!s.moved) open(c); });
       s.appendChild(b);
     });
@@ -504,7 +510,7 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
     list.forEach(function(c,i){
       var b=document.createElement("button"); b.type="button"; b.className="fcard"; b.setAttribute("data-cat",c.cat);
       b.innerHTML='<div class="pic" style="aspect-ratio:'+esc(c.ar)+'"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+PLAY+'</div>'+
-        '<div class="txt"><span class="num">0'+(i+1)+'</span><span class="badge">Featured</span>'+(c.client?'<span class="client">'+esc(c.client)+'</span>':'')+
+        '<div class="txt"><span class="num">0'+(i+1)+'</span><span class="badge">Featured</span>'+(c.client?'<span class="client">'+esc(c.client)+'</span>':'')+ig(c)+
         '<h3>'+esc(c.title)+'</h3>'+(c.desc?'<p>'+esc(c.desc)+'</p>':'')+'<span class="meta">'+esc([CATS[c.cat],c.dur].filter(Boolean).join(" · "))+'</span>'+
         '<span class="go">Watch it →</span></div>';
       b.addEventListener("click",function(){open(c);});
@@ -516,7 +522,7 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
     list.forEach(function(c,i){
       var b=document.createElement("button"); b.type="button"; b.className="card"; b.setAttribute("data-cat",c.cat);
       b.innerHTML='<div class="pic" style="aspect-ratio:'+esc(c.ar)+'"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+(c.dur?'<span class="tag">'+esc(c.dur)+'</span>':'')+PLAY+'</div>'+
-        '<h3>'+esc(c.title)+'</h3><span class="meta">'+meta(c)+'</span>';
+        '<h3>'+esc(c.title)+'</h3><span class="meta">'+meta(c)+'</span>'+ig(c);
       b.addEventListener("click",function(){open(c);});
       g.appendChild(b); reveal(b,(i%3)*90);
     });
