@@ -13,8 +13,10 @@ for c in keep:
     if c["slug"] in FEATURED:
         c["featured"] = True
 
+# limpa o conteúdo sem apagar a pasta (pode estar aberta num servidor local)
 if DST.exists():
-    shutil.rmtree(DST)
+    for f in DST.iterdir():
+        shutil.rmtree(f) if f.is_dir() else f.unlink()
 (DST / "posters").mkdir(parents=True)
 (DST / "clips.json").write_text(json.dumps({**data, "clips": keep}, ensure_ascii=False, indent=1), encoding="utf-8")
 for c in keep:
