@@ -44,6 +44,17 @@
    "drive": "1VkS8uYDZsTtOlJJRWOdH9ClX_qnwuerc"
   },
   {
+   "slug": "linoplast-anderson-lino",
+   "client": "Linoplast",
+   "title": "Reel Anderson Lino",
+   "desc": "Social media reel for Linoplast's CEO.",
+   "cat": "organic",
+   "dur": "0:40",
+   "ar": "0.563",
+   "drive": "1VNRQxRult9BfmUUIECka228y_ldYHaHg",
+   "poster": "posters/linoplast.jpg"
+  },
+  {
    "slug": "leaftide-ml14",
    "client": "H&W Publishing",
    "title": "14_BM [LeafTide] ML",
@@ -71,7 +82,7 @@
    "client": "TechFinance®️",
    "title": "ICF1D",
    "desc": "Direct-response ad piece, single cut.",
-   "cat": "ads",
+   "cat": "organic",
    "dur": "0:23",
    "ar": "0.563",
    "drive": "1PuTgrSAOePqF4M2DYao9DbNIElphwKk_",
@@ -311,7 +322,7 @@
   },
   {
    "slug": "drive-1x3nfd7f",
-   "cat": "edit",
+   "cat": "organic",
    "client": "Ordus System",
    "title": "Day 1",
    "desc": "",
@@ -321,7 +332,7 @@
   },
   {
    "slug": "drive-1zv5vyiy",
-   "cat": "ads",
+   "cat": "organic",
    "client": "Keila Lucena",
    "title": "Keila Lucena Reel",
    "desc": "",
@@ -362,7 +373,7 @@
   },
   {
    "slug": "drive-1mlefczl",
-   "cat": "ads",
+   "cat": "organic",
    "client": "Baga Club",
    "title": "Criativo Baga Club",
    "desc": "",
@@ -373,7 +384,7 @@
   },
   {
    "slug": "drive-1yi1zbfc",
-   "cat": "ads",
+   "cat": "organic",
    "client": "Gabriel Rebouças",
    "title": "Reel Gabriel Rebouças",
    "desc": "",
