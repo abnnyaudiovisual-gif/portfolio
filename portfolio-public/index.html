@@ -169,6 +169,7 @@ section{scroll-margin-top:80px}
 .strip{display:flex;gap:20px;overflow-x:auto;padding:36px max(24px,calc((100vw - 1200px)/2 + 24px)) 28px;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;text-align:left}
 .strip::-webkit-scrollbar{display:none}
 .strip.dragging{cursor:grabbing;scroll-snap-type:none}
+.strip{--slide-h:409px}
 .slide{flex:0 0 auto;width:230px;scroll-snap-align:center;border:none;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .slide .pic{aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:2.5px solid var(--line);box-shadow:5px 5px 0 var(--shade);background:#000;position:relative;transition:transform .2s ease}
 .slide:nth-child(odd) .pic{transform:rotate(-1.5deg)}
@@ -283,7 +284,7 @@ dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;
 dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
 .mwrap{height:100%;display:flex;align-items:center;justify-content:center;padding:56px 16px 24px}
 .player{position:relative;background:#000;border:2px solid var(--cream);border-radius:14px;overflow:hidden;width:min(92vw,calc((100vh - 120px) * var(--ar)));aspect-ratio:var(--ar)}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
 .mtitle{position:fixed;left:20px;top:16px;color:var(--cream);font:800 15px var(--sans)}
 .mtitle small{color:#b9ae9b;font-weight:600;margin-left:8px}
 .close{position:fixed;right:16px;top:12px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);font:800 18px var(--sans);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
@@ -470,7 +471,8 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
   var modal=$("modal"), player=$("player");
   function open(c){
     player.style.setProperty("--ar",c.ar||"1.778");
-    player.innerHTML='<iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="'+esc(c.title)+'" src="'+esc(embed(c))+'"></iframe>';
+    var frame='<iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="'+esc(c.title)+'" src="'+esc(embed(c))+'"></iframe>';
+    player.innerHTML=frame;
     $("mtitle").innerHTML=esc(c.title)+(c.client?'<small>'+esc(c.client)+(c.ig?'<a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/'+encodeURIComponent(c.ig)+'/">@'+esc(c.ig)+'</a>':'')+'</small>':'');
     modal.showModal();
   }
@@ -496,7 +498,8 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
     var s=$("strip");
     list.forEach(function(c){
       var b=document.createElement("button"); b.type="button"; b.className="slide";
-      b.innerHTML='<div class="pic"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+(c.dur?'<span class="tag">'+esc(c.dur)+'</span>':'')+dr(c)+PLAY+'</div>'+
+      var ar=parseFloat(c.ar)||0.5625; if(ar>0.6){b.style.width="calc(var(--slide-h) * "+Math.min(ar,1.5).toFixed(3)+")";}
+      b.innerHTML='<div class="pic" style="aspect-ratio:'+(ar>0.6?Math.min(ar,1.5).toFixed(3):'9/16')+'"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+(c.dur?'<span class="tag">'+esc(c.dur)+'</span>':'')+dr(c)+PLAY+'</div>'+
         '<div class="cap">'+esc(c.title)+'<small>'+esc(c.client||CATS[c.cat])+'</small>'+ig(c)+'</div>';
       b.addEventListener("click",function(){ if(!s.moved) open(c); });
       s.appendChild(b);
@@ -546,10 +549,11 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
     if(S.lead) $("lead").textContent=S.lead;
     if(S.footerNote) $("f-note").textContent=S.footerNote;
     var vertical=d.clips.filter(function(c){return c.poster&&parseFloat(c.ar)<1;});
+    var stripList=d.clips.filter(function(c){return c.dr;}).concat(vertical.filter(function(c){return !c.dr;}));
     var featured=d.clips.filter(function(c){return c.featured;});
     var rest=d.clips.filter(function(c){return !c.featured;});
     renderMarquee(); renderCollage(vertical.filter(function(c){return c.featured;}));
-    renderStrip(vertical); renderFeat(featured); renderGrid(rest);
+    renderStrip(stripList); renderFeat(featured); renderGrid(rest);
     tabs.forEach(function(t){var f=t.getAttribute("data-filter"); if(f!=="all"&&!d.clips.some(function(c){return c.cat===f;})) t.hidden=true;});
     var v=0; document.querySelectorAll("#feat .fcard, #grid .card").forEach(function(){v++;});
     $("work-count").textContent="· "+v+" clips";
