@@ -12,28 +12,6 @@
  },
  "clips": [
   {
-   "slug": "hw-528-ml02",
-   "client": "H&W Publishing",
-   "title": "Microlead ML02",
-   "desc": "Direct-response microlead, 4:5 format.",
-   "cat": "long",
-   "dur": "1:23:39",
-   "ar": "0.800",
-   "drive": "1GNnO5v5WUxVvYfeOv6MN6ave25J1XJhV",
-   "poster": "posters/528-mn-ml02.jpg"
-  },
-  {
-   "slug": "hw-438-cinnashield-vsl",
-   "client": "H&W Publishing",
-   "title": "CinnaShield VSL",
-   "desc": "Full video sales letter, vertical.",
-   "cat": "long",
-   "dur": "1:10:04",
-   "ar": "0.563",
-   "drive": "1khBEQSAT2BxsIpYRRhA_Jrp2YN7TvVEG",
-   "poster": "posters/438-mv-cinnashield-vsl.jpg"
-  },
-  {
    "slug": "hw-lipobruler-ad02",
    "client": "H&W Publishing",
    "title": "LipoBruler AD02",
@@ -42,17 +20,6 @@
    "dur": "2:14",
    "ar": "0.564",
    "drive": "1VkS8uYDZsTtOlJJRWOdH9ClX_qnwuerc"
-  },
-  {
-   "slug": "linoplast-anderson-lino",
-   "client": "Linoplast",
-   "title": "Reel Anderson Lino",
-   "desc": "Social media reel for Linoplast's CEO.",
-   "cat": "organic",
-   "dur": "0:40",
-   "ar": "0.563",
-   "drive": "1VNRQxRult9BfmUUIECka228y_ldYHaHg",
-   "poster": "posters/linoplast.jpg"
   },
   {
    "slug": "leaftide-ml14",
@@ -78,16 +45,110 @@
    "featured": true
   },
   {
-   "slug": "criativo-icf1d",
-   "client": "TechFinance®️",
-   "title": "ICF1D",
-   "desc": "Direct-response ad piece, single cut.",
-   "cat": "organic",
-   "dur": "0:23",
+   "slug": "drive-1joppmj3",
+   "cat": "ads",
+   "client": "H&W Publishing",
+   "title": "CinnaShield ML02",
+   "desc": "",
+   "dur": "2:24",
    "ar": "0.563",
-   "drive": "1PuTgrSAOePqF4M2DYao9DbNIElphwKk_",
-   "poster": "posters/criativo-icf1d.jpg",
+   "drive": "1joppmJ3N1ixpBZtUkparMvAVJYuu0Vhk"
+  },
+  {
+   "slug": "drive-19qr71ps",
+   "cat": "ads",
+   "client": "H&W Publishing",
+   "title": "LeafTide AD02",
+   "desc": "",
+   "dur": "5:06",
+   "ar": "0.563",
+   "drive": "19Qr71PSL6RFVhBXumy1MeEGZNwVDD2Pn"
+  },
+  {
+   "slug": "drive-1gyfxek5",
+   "cat": "ads",
+   "client": "H&W Publishing",
+   "title": "LeafTide ML 04",
+   "desc": "",
+   "dur": "2:22",
+   "ar": "0.800",
+   "drive": "1GyfxEk5RkFQbaWP_re17drvxeSm1Ax5e"
+  },
+  {
+   "slug": "hw-528-ml02",
+   "client": "H&W Publishing",
+   "title": "Microlead ML02",
+   "desc": "Direct-response microlead, 4:5 format.",
+   "cat": "long",
+   "dur": "1:23:39",
+   "ar": "0.800",
+   "drive": "1GNnO5v5WUxVvYfeOv6MN6ave25J1XJhV",
+   "poster": "posters/528-mn-ml02.jpg",
+   "featured": true
+  },
+  {
+   "slug": "hw-438-cinnashield-vsl",
+   "client": "H&W Publishing",
+   "title": "CinnaShield VSL",
+   "desc": "Full video sales letter, vertical.",
+   "cat": "long",
+   "dur": "1:10:04",
+   "ar": "0.563",
+   "drive": "1khBEQSAT2BxsIpYRRhA_Jrp2YN7TvVEG",
+   "poster": "posters/438-mv-cinnashield-vsl.jpg",
+   "featured": true
+  },
+  {
+   "slug": "drive-1chbxs96",
+   "cat": "long",
+   "client": "H&W Publishing",
+   "title": "ArtiBrex Edit",
+   "desc": "",
+   "dur": "14:20",
+   "ar": "1.333",
+   "drive": "1CHbXs96FWt3RfuvZEqJd712fVQ_GRy1v"
+  },
+  {
+   "slug": "drive-1m3mdah4",
+   "cat": "long",
+   "client": "TechFinance®️",
+   "title": "VSL · Strategy Session",
+   "desc": "",
+   "dur": "7:45",
+   "ar": "1.778",
+   "drive": "1m3mDAh4UAAeMeH4egBVmdI7vs7uVB13_",
    "ig": "techfinanceoficial"
+  },
+  {
+   "slug": "drive-1ifn0wt1",
+   "cat": "long",
+   "client": "KailonYT",
+   "title": "YouTube Long-form",
+   "desc": "",
+   "dur": "38:34",
+   "ar": "1.778",
+   "drive": "1IfN0WT1HwMza1i7rJruEqNek4oJgSS0e"
+  },
+  {
+   "slug": "drive-1udiarx0",
+   "cat": "long",
+   "client": "Karla Passani",
+   "title": "First Express Meeting Prep",
+   "desc": "",
+   "dur": "2:30",
+   "ar": "1.778",
+   "drive": "1UdIaRX0blJkX8K3R3TaFIzxMP05dHWu_"
+  },
+  {
+   "slug": "drive-19gw4_xw",
+   "cat": "long",
+   "client": "Baga Club",
+   "title": "Sales Video · Baga Club",
+   "desc": "",
+   "dur": "13:56",
+   "ar": "1.778",
+   "drive": "19GW4_xWz-7MPauC2N1xjO39JyRCRKgVk",
+   "ig": "thivitorio"
   },
   {
    "slug": "la-stat-semana",
@@ -99,8 +160,7 @@
    "dur": "0:44",
    "ar": "0.563",
    "drive": "1c8fiyxOurv9NGQzuXbx5d-4gZ7x7NtUv",
-   "poster": "posters/la-stat-semana.jpg",
-   "featured": true
+   "poster": "posters/la-stat-semana.jpg"
   },
   {
    "slug": "top5-maillots",
@@ -112,8 +172,7 @@
    "dur": "0:51",
    "ar": "0.563",
    "drive": "1qvgFS_qQs8SQyJeBjpOe-XyUsIeDHODT",
-   "poster": "posters/top5-maillots.jpg",
-   "featured": true
+   "poster": "posters/top5-maillots.jpg"
   },
   {
    "slug": "les-oublies",
@@ -239,58 +298,6 @@
    "poster": "posters/stages-esmi.jpg"
   },
   {
-   "slug": "drive-1chbxs96",
-   "cat": "long",
-   "client": "H&W Publishing",
-   "title": "ArtiBrex Edit",
-   "desc": "",
-   "dur": "14:20",
-   "ar": "1.333",
-   "drive": "1CHbXs96FWt3RfuvZEqJd712fVQ_GRy1v"
-  },
-  {
-   "slug": "drive-1m3mdah4",
-   "cat": "long",
-   "client": "TechFinance®️",
-   "title": "VSL · Strategy Session",
-   "desc": "",
-   "dur": "7:45",
-   "ar": "1.778",
-   "drive": "1m3mDAh4UAAeMeH4egBVmdI7vs7uVB13_",
-   "ig": "techfinanceoficial"
-  },
-  {
-   "slug": "drive-1ifn0wt1",
-   "cat": "long",
-   "client": "KailonYT",
-   "title": "YouTube Long-form",
-   "desc": "",
-   "dur": "38:34",
-   "ar": "1.778",
-   "drive": "1IfN0WT1HwMza1i7rJruEqNek4oJgSS0e"
-  },
-  {
-   "slug": "drive-1udiarx0",
-   "cat": "long",
-   "client": "Karla Passani",
-   "title": "First Express Meeting Prep",
-   "desc": "",
-   "dur": "2:30",
-   "ar": "1.778",
-   "drive": "1UdIaRX0blJkX8K3R3TaFIzxMP05dHWu_"
-  },
-  {
-   "slug": "drive-19gw4_xw",
-   "cat": "long",
-   "client": "Baga Club",
-   "title": "Sales Video · Baga Club",
-   "desc": "",
-   "dur": "13:56",
-   "ar": "1.778",
-   "drive": "19GW4_xWz-7MPauC2N1xjO39JyRCRKgVk",
-   "ig": "thivitorio"
-  },
-  {
    "slug": "drive-1-v58w4c",
    "cat": "edit",
    "client": "Empreender Dinheiro",
@@ -321,6 +328,29 @@
    "drive": "1awNr8AHffRDfT2OdoqQisYLxYy4FOp2b"
   },
   {
+   "slug": "linoplast-anderson-lino",
+   "client": "Linoplast",
+   "title": "Reel Anderson Lino",
+   "desc": "Social media reel for Linoplast's CEO.",
+   "cat": "organic",
+   "dur": "0:40",
+   "ar": "0.563",
+   "drive": "1VNRQxRult9BfmUUIECka228y_ldYHaHg",
+   "poster": "posters/linoplast.jpg"
+  },
+  {
+   "slug": "criativo-icf1d",
+   "client": "TechFinance®️",
+   "title": "ICF1D",
+   "desc": "Direct-response ad piece, single cut.",
+   "cat": "organic",
+   "dur": "0:23",
+   "ar": "0.563",
+   "drive": "1PuTgrSAOePqF4M2DYao9DbNIElphwKk_",
+   "poster": "posters/criativo-icf1d.jpg",
+   "ig": "techfinanceoficial"
+  },
+  {
    "slug": "drive-1x3nfd7f",
    "cat": "organic",
    "client": "Ordus System",
@@ -340,36 +370,6 @@
    "ar": "0.563",
    "drive": "1zv5VYiye8XVpuHCAzJFecRH5Bh5W6xlS",
    "ig": "akeilalucena"
-  },
-  {
-   "slug": "drive-1joppmj3",
-   "cat": "ads",
-   "client": "H&W Publishing",
-   "title": "CinnaShield ML02",
-   "desc": "",
-   "dur": "2:24",
-   "ar": "0.563",
-   "drive": "1joppmJ3N1ixpBZtUkparMvAVJYuu0Vhk"
-  },
-  {
-   "slug": "drive-19qr71ps",
-   "cat": "ads",
-   "client": "H&W Publishing",
-   "title": "LeafTide AD02",
-   "desc": "",
-   "dur": "5:06",
-   "ar": "0.563",
-   "drive": "19Qr71PSL6RFVhBXumy1MeEGZNwVDD2Pn"
-  },
-  {
-   "slug": "drive-1gyfxek5",
-   "cat": "ads",
-   "client": "H&W Publishing",
-   "title": "LeafTide ML 04",
-   "desc": "",
-   "dur": "2:22",
-   "ar": "0.800",
-   "drive": "1GyfxEk5RkFQbaWP_re17drvxeSm1Ax5e"
   },
   {
    "slug": "drive-1mlefczl",

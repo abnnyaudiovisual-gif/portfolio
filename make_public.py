@@ -8,6 +8,9 @@ FEATURED = ["la-stat-semana", "top5-maillots", "criativo-icf1d"]
 
 data = json.loads((SRC / "clips.json").read_text(encoding="utf-8"))
 keep = [c for c in data["clips"] if not BLOCK.search(c.get("client", "") + " " + c.get("title", ""))]
+# no público (agências de social media) o orgânico vem primeiro
+RANK = {"organic": 0, "edit": 1, "long": 2, "ads": 3}
+keep.sort(key=lambda c: RANK.get(c["cat"], 9))
 for c in keep:
     c.pop("featured", None)
     if c["slug"] in FEATURED:
