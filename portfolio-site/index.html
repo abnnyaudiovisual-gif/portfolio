@@ -175,6 +175,7 @@ section{scroll-margin-top:80px}
 .slide:nth-child(even) .pic{transform:rotate(1.5deg)}
 .slide:hover .pic{transform:rotate(0) translateY(-6px)}
 .slide img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.dr{position:absolute;left:8px;bottom:10px;z-index:1;font:800 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:5px 8px;transform:rotate(-2deg);box-shadow:2px 2px 0 var(--ink);pointer-events:none}
 .tag{position:absolute;left:10px;top:10px;z-index:1;font:700 11px var(--sans);background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);border-radius:100px;padding:4px 9px}
 .slide .cap{margin-top:14px;font-weight:800;font-size:15px;line-height:1.2}
 .slide .cap small,.meta{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-faint);margin-top:4px}
@@ -363,8 +364,8 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
           <button class="tab" data-filter="all" aria-pressed="true">All</button>
           <button class="tab" data-filter="ads" aria-pressed="false">Ads &amp; UGC</button>
           <button class="tab" data-filter="long" aria-pressed="false">Long-form</button>
-          <button class="tab" data-filter="edit" aria-pressed="false">Edit &amp; Motion</button>
-          <button class="tab" data-filter="organic" aria-pressed="false">Organic &amp; Social</button>
+          <button class="tab" data-filter="edit" aria-pressed="false">Motion &amp; Edit</button>
+          <button class="tab" data-filter="organic" aria-pressed="false">Content Creators</button>
         </nav>
       </div>
       <p class="watch"><b>how to watch</b><span>The video opens in a player. If it doesn't start on its own, click play once more.</span></p>
@@ -424,7 +425,7 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
 (function(){
   var WA="https://wa.me/5581981864714?text="+encodeURIComponent("Hi Abnny! I saw your editing portfolio and I'd like to talk about a project.");
   var PLAY='<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
-  var CATS={organic:"Organic / Social",ads:"Ads / UGC",edit:"Edit / Motion",long:"Long-form"};
+  var CATS={organic:"Content creator",ads:"Ads / UGC",edit:"Motion / Edit",long:"Long-form"};
   var REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DATA, filter="all";
   function $(id){return document.getElementById(id);}
@@ -433,6 +434,7 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
   function embed(c){return c.youtube?"https://www.youtube.com/embed/"+encodeURIComponent(c.youtube)+"?autoplay=1&rel=0":"https://drive.google.com/file/d/"+encodeURIComponent(c.drive)+"/preview";}
   function ig(c){return c.ig?'<span class="ig" data-ig="'+esc(c.ig)+'" title="Instagram">@'+esc(c.ig)+'</span>':'';}
   document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("span.ig");if(!t)return;e.stopPropagation();e.preventDefault();window.open("https://www.instagram.com/"+encodeURIComponent(t.getAttribute("data-ig"))+"/","_blank","noopener");},true);
+  function dr(c){return (c.cat==="ads"||c.cat==="long")?'<span class="dr">Direct Response</span>':'';}
   function meta(c){return [c.client,CATS[c.cat],c.dur].filter(Boolean).map(esc).join(" · ");}
 
   document.querySelectorAll("a.wa").forEach(function(a){a.href=WA;});
@@ -494,7 +496,7 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
     var s=$("strip");
     list.forEach(function(c){
       var b=document.createElement("button"); b.type="button"; b.className="slide";
-      b.innerHTML='<div class="pic"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+(c.dur?'<span class="tag">'+esc(c.dur)+'</span>':'')+PLAY+'</div>'+
+      b.innerHTML='<div class="pic"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+(c.dur?'<span class="tag">'+esc(c.dur)+'</span>':'')+dr(c)+PLAY+'</div>'+
         '<div class="cap">'+esc(c.title)+'<small>'+esc(c.client||CATS[c.cat])+'</small>'+ig(c)+'</div>';
       b.addEventListener("click",function(){ if(!s.moved) open(c); });
       s.appendChild(b);
@@ -508,7 +510,7 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
     var f=$("feat");
     list.forEach(function(c,i){
       var b=document.createElement("button"); b.type="button"; b.className="fcard"; b.setAttribute("data-cat",c.cat);
-      b.innerHTML='<div class="pic" style="aspect-ratio:'+esc(c.ar)+'"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+PLAY+'</div>'+
+      b.innerHTML='<div class="pic" style="aspect-ratio:'+esc(c.ar)+'"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+dr(c)+PLAY+'</div>'+
         '<div class="txt"><span class="num">0'+(i+1)+'</span><span class="badge">Featured</span>'+(c.client?'<span class="client">'+esc(c.client)+'</span>':'')+ig(c)+
         '<h3>'+esc(c.title)+'</h3>'+(c.desc?'<p>'+esc(c.desc)+'</p>':'')+'<span class="meta">'+esc([CATS[c.cat],c.dur].filter(Boolean).join(" · "))+'</span>'+
         '<span class="go">Watch it →</span></div>';
@@ -520,7 +522,7 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
     var g=$("grid");
     list.forEach(function(c,i){
       var b=document.createElement("button"); b.type="button"; b.className="card"; b.setAttribute("data-cat",c.cat);
-      b.innerHTML='<div class="pic" style="aspect-ratio:'+esc(c.ar)+'"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+(c.dur?'<span class="tag">'+esc(c.dur)+'</span>':'')+PLAY+'</div>'+
+      b.innerHTML='<div class="pic" style="aspect-ratio:'+esc(c.ar)+'"><img loading="lazy" alt="" src="'+esc(poster(c))+'">'+(c.dur?'<span class="tag">'+esc(c.dur)+'</span>':'')+dr(c)+PLAY+'</div>'+
         '<h3>'+esc(c.title)+'</h3><span class="meta">'+meta(c)+'</span>'+ig(c);
       b.addEventListener("click",function(){open(c);});
       g.appendChild(b); reveal(b,(i%3)*90);
