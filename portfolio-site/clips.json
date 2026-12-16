@@ -12,6 +12,38 @@
  },
  "clips": [
   {
+   "slug": "hw-528-ml02",
+   "client": "H&W Publishing",
+   "title": "Microlead ML02",
+   "desc": "Direct-response microlead, 4:5 format.",
+   "cat": "long",
+   "dur": "",
+   "ar": "0.800",
+   "drive": "1GNnO5v5WUxVvYfeOv6MN6ave25J1XJhV",
+   "poster": "posters/528-mn-ml02.jpg"
+  },
+  {
+   "slug": "hw-438-cinnashield-vsl",
+   "client": "H&W Publishing",
+   "title": "CinnaShield VSL",
+   "desc": "Full video sales letter, vertical.",
+   "cat": "long",
+   "dur": "",
+   "ar": "0.563",
+   "drive": "1khBEQSAT2BxsIpYRRhA_Jrp2YN7TvVEG",
+   "poster": "posters/438-mv-cinnashield-vsl.jpg"
+  },
+  {
+   "slug": "hw-lipobruler-ad02",
+   "client": "H&W Publishing",
+   "title": "LipoBruler AD02",
+   "desc": "",
+   "cat": "ads",
+   "dur": "",
+   "ar": "0.564",
+   "drive": "1VkS8uYDZsTtOlJJRWOdH9ClX_qnwuerc"
+  },
+  {
    "slug": "leaftide-ml14",
    "client": "H&W Publishing",
    "title": "14_BM [LeafTide] ML",
