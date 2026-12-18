@@ -12,6 +12,19 @@
   },
   "clips": [
     {
+      "slug": "cardioflush-vsl",
+      "client": "H&W Publishing",
+      "title": "CardioFlush VSL",
+      "desc": "Video sales letter for a US heart-health supplement.",
+      "cat": "long",
+      "dur": "21:47",
+      "ar": "0.800",
+      "drive": "1ZDC40y5c_1gbuDMZ2_z_5O0XgWPkNk06",
+      "poster": "posters/cardioflush-vsl.jpg",
+      "dr": true,
+      "top": 1
+    },
+    {
       "slug": "hw-lipobruler-ad02",
       "client": "H&W Publishing",
       "title": "LipoBruler AD02",
@@ -20,7 +33,8 @@
       "dur": "2:14",
       "ar": "0.564",
       "drive": "1VkS8uYDZsTtOlJJRWOdH9ClX_qnwuerc",
-      "dr": true
+      "dr": true,
+      "top": 3
     },
     {
       "slug": "leaftide-ml14",
@@ -56,7 +70,9 @@
       "dur": "2:24",
       "ar": "0.563",
       "drive": "1joppmJ3N1ixpBZtUkparMvAVJYuu0Vhk",
-      "dr": true
+      "dr": true,
+      "top": 2,
+      "poster": "posters/cinnashield-ml02.jpg"
     },
     {
       "slug": "drive-19qr71ps",
@@ -303,7 +319,8 @@
       "dur": "13:56",
       "ar": "1.778",
       "drive": "19GW4_xWz-7MPauC2N1xjO39JyRCRKgVk",
-      "ig": "thivitorio"
+      "ig": "thivitorio",
+      "poster": "posters/baga-club-sales-video.jpg"
     },
     {
       "slug": "drive-1ifn0wt1",
