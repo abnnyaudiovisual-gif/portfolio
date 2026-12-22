@@ -436,7 +436,7 @@ dialog::backdrop{background:rgba(18,14,10,.86);backdrop-filter:blur(4px)}
   function embed(c){return c.youtube?"https://www.youtube.com/embed/"+encodeURIComponent(c.youtube)+"?autoplay=1&rel=0":"https://drive.google.com/file/d/"+encodeURIComponent(c.drive)+"/preview";}
   function ig(c){return c.ig?'<span class="ig" data-ig="'+esc(c.ig)+'" title="Instagram">@'+esc(c.ig)+'</span>':'';}
   document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("span.ig");if(!t)return;e.stopPropagation();e.preventDefault();window.open("https://www.instagram.com/"+encodeURIComponent(t.getAttribute("data-ig"))+"/","_blank","noopener");},true);
-  function dr(c){return (c.dr?'<span class="dr">Direct Response</span>':'')+(c.top?'<span class="win">💸 5-Figure Winner</span>':'');}
+  function dr(c){return (c.dr?'<span class="dr">Direct Response</span>':'')+(c.top?'<span class="win">💸 7-Figure Winner</span>':'');}
   function meta(c){return [c.client,CATS[c.cat],c.dur].filter(Boolean).map(esc).join(" · ");}
 
   document.querySelectorAll("a.wa").forEach(function(a){a.href=WA;});
